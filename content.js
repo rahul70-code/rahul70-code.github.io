@@ -80,9 +80,10 @@ window.SITE = {
     desc: "My content-creation page on Instagram, where I share posts and videos."
   },
   hobbies: [
-    // { title: "Cricket", note: "Weekend matches." }
+    { title: "Badminton", note: "" },
+    { title: "Travelling", note: "" }
   ],
   lifestyle: [
-    // { title: "Morning runs", note: "5 km before work." }
+    { title: "Contributing to society", note: "" }
   ]
 };
