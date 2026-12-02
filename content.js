@@ -14,23 +14,23 @@ window.SITE = {
     github: "https://github.com/rahul70-code",
     npm: "https://www.npmjs.com/package/db-unkernal",
     linkedin: "https://www.linkedin.com/in/rahul-talreja-84097b167/",
-    x: "",
+    x: "https://x.com/jior3257",
     medium: "https://medium.com/@talrejarahul51",
     leetcode: "https://leetcode.com/u/rt5420/",
     instagram: "",
-    facebook: "",
+    facebook: "https://www.facebook.com/talrejar/",
     email: "rtalreja101@gmail.com"
   },
   work: [
     { role: "Technical Lead", org: "Infinite Computer Solution (Avaya SMH)", period: "Jun 2025 – Present",
       note: "Enterprise social media hub for contact centers. Shipped the XChat end-to-end-encrypted DM integration ahead of X's deadline. Built an AI log analyser (pip/npm) that compresses 50 MB logs to 5–10 KB for AI root-cause analysis, used as a JIRA plugin. Led Node.js 8→18 and Redis 4→LTS migrations on Docker Swarm/Kubernetes, and a Ruby 2.6→3.2 / Rails 5.2→6.1 upgrade with a 3x performance gain." },
-    { role: "SDE II", org: "Outsized.com", period: "Jan 2024 – Jun 2025",
+    { role: "SDE II", org: "Outsized.com", orgUrl: "https://outsized.com", period: "Jan 2024 – Jun 2025",
       note: "Talent marketplace for Fortune 500 clients. Event-driven onboarding on SQS, EventBridge and Lambda (+30% completion), matching API latency down 45%, Elasticsearch revamp (3x faster search), and an AI matching engine at 85% accuracy that lifted placements 40%." },
     { role: "Senior Backend Engineer", org: "Interproductec", period: "May 2021 – Dec 2023",
       note: "Domain-driven microservices that cut release cycles from weeks to days, an ML data-labelling tool (React + Node.js), and a real-time KPI pipeline handling 50K+ daily data points with Azure and Power BI." },
     { role: "Full Stack Engineer", org: "Vivaconnect", period: "Jan 2020 – May 2021",
       note: "Messaging platform handling 1 billion SMS a month at 99.95% delivery and 10K requests/sec peak, with circuit-breaker fault tolerance and DLT components for banking clients." },
-    { role: "Jr Backend Developer", org: "Orbo.ai", period: "Aug 2019 – Dec 2019",
+    { role: "Jr Backend Developer", org: "Orbo.ai", orgUrl: "https://orbo.ai", period: "Aug 2019 – Dec 2019",
       note: "Backend for an AI image-enhancement product (up to 4K), plus API rate limiting and payment integration on the MEAN stack." }
   ],
   projects: [
@@ -61,6 +61,9 @@ window.SITE = {
   ],
   skills: ["Node.js", "NestJS", "Ruby on Rails", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Docker", "Kubernetes", "RAG", "AWS Bedrock", "Ollama", "Rust", "TypeScript", "Python", "JavaScript", "WebAssembly", "AWS", "React", "LLM applications"],
   writing: [
+    { title: "How I built a 9-stage log analysis pipeline that writes its own incident reports", note: "Medium", url: "https://medium.com/@talrejarahul51/how-i-built-a-9-stage-log-analysis-pipeline-that-writes-its-own-incident-reports-d32e0884f336" },
+    { title: "I stopped sending raw logs to LLMs. Everything changed.", note: "Medium", url: "https://medium.com/@talrejarahul51/i-stopped-sending-raw-logs-to-llms-everything-changed-7b0a7b2d7d19" },
+    { title: "How CLAUDE.md saves you 80% of your AI coding tokens", note: "Medium", url: "https://medium.com/@talrejarahul51/how-claude-md-saves-you-85-of-your-ai-coding-tokens-with-real-examples-from-dairygpt-fcebd090c0e6" },
     { title: "I built a private AI journal. Here's how it actually works", note: "Medium · May 2026", url: "https://medium.com/@talrejarahul51/i-built-a-private-ai-journal-heres-how-it-actually-works-c3dcdac0939f" },
     { title: "Building a private RAG system: lessons from a local-first AI journal", note: "DEV · May 2026", url: "https://dev.to/rahul_talreja_946a8621542/building-a-private-rag-system-lessons-from-a-local-first-ai-journal-2dol" }
   ],

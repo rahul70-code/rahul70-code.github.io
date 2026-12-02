@@ -11,7 +11,7 @@ $("loc").textContent = S.location ? "📍 " + S.location : "";
 $("foot").textContent = S.name; $("year").textContent = new Date().getFullYear();
 
 // hero links
-links.slice(0, 5).forEach(([k, v]) => { const a = el("a", "chip", LABELS[k]); a.href = href(k, v); a.rel = "noopener"; $("heroLinks").append(a); });
+links.slice(0, 8).forEach(([k, v]) => { const a = el("a", "chip", LABELS[k]); a.href = href(k, v); a.rel = "noopener"; $("heroLinks").append(a); });
 
 // typed tagline
 const text = S.role + " · " + S.tagline, t = $("typed");
@@ -33,7 +33,7 @@ S.projects.forEach(p => {
 if (!S.projects.length) $("projects").remove();
 
 // work
-S.work.forEach(w => { const li = el("li"); li.append(el("b", "", w.role + " · " + w.org));
+S.work.forEach(w => { const li = el("li"); const b = el("b", "", w.role + " · "); if (w.orgUrl && safe(w.orgUrl)) { const a = el("a", "", w.org); a.href = w.orgUrl; a.rel = "noopener"; b.append(a); } else b.append(w.org); li.append(b);
   if (w.period) li.append(el("small", "", w.period)); if (w.note) li.append(el("p", "mute", w.note)); $("timeline").append(li); });
 if (!S.work.length) $("work").remove();
 
