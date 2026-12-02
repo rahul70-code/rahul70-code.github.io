@@ -62,4 +62,7 @@ $("theme").onclick = () => { const n = (root.dataset.theme || (matchMedia("(pref
 document.querySelectorAll(".sec").forEach(s => s.classList.add("reveal"));
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .08 });
 document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+
+// open every external link in a new tab
+document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
 })();

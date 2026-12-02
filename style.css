@@ -43,3 +43,4 @@ a.chip{color:var(--text)}a.chip:hover{border-color:var(--accent);text-decoration
 footer{max-width:900px;margin:40px auto;padding:20px 24px;border-top:1px solid var(--line);color:var(--mute);font-size:.85rem;font-family:var(--mono)}
 .reveal{opacity:0;transform:translateY(12px);transition:.5s}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.cursor{animation:none}html{scroll-behavior:auto}}
+.pdf{display:block;width:100%;height:80vh;min-height:520px;margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}

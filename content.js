@@ -19,7 +19,7 @@ window.SITE = {
     leetcode: "https://leetcode.com/u/rt5420/",
     instagram: "https://www.instagram.com/rahultalreja01/",
     facebook: "https://www.facebook.com/talrejar/",
-    email: "rtalreja101@gmail.com"
+    email: "jior3257@gmail.com"
   },
   work: [
     { role: "Technical Lead", org: "Infinite Computer Solution (Avaya SMH)", period: "Jun 2025 – Present",
