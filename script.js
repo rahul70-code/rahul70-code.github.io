@@ -1,7 +1,7 @@
 (() => {
 const S = window.SITE, $ = id => document.getElementById(id);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
-const LABELS = { github:"GitHub", linkedin:"LinkedIn", x:"X", medium:"Medium", leetcode:"LeetCode", instagram:"Instagram", facebook:"Facebook", npm:"npm", email:"Email" };
+const LABELS = { github:"GitHub", linkedin:"LinkedIn", x:"X", medium:"Medium", leetcode:"LeetCode", instagram:"Instagram", archwithrahul:"Instagram · Content", facebook:"Facebook", npm:"npm", email:"Email" };
 const href = (k, v) => k === "email" ? "mailto:" + v : v;
 const safe = u => /^(https:\/\/|mailto:)/.test(u);
 const links = Object.entries(S.links).filter(([k, v]) => v && safe(href(k, v)));
@@ -40,6 +40,9 @@ if (!S.work.length) $("work").remove();
 // hobbies, lifestyle
 const fill = (arr, gridId, secId) => { arr.forEach(x => { const c = el("div", "card"); const h = el("h3"); if (x.url && safe(x.url)) { const a = el("a", "", x.title); a.href = x.url; a.rel = "noopener"; h.append(a); } else h.textContent = x.title; c.append(h); if (x.note) c.append(el("p", "", x.note)); $(gridId).append(c); }); if (!arr.length) $(secId).remove(); };
 fill(S.writing, "writeGrid", "writing"); fill(S.recognition, "recGrid", "recognition"); fill(S.hobbies, "hobbyGrid", "hobbies"); fill(S.lifestyle, "lifeGrid", "lifestyle");
+
+// content creator page
+if (S.creator && S.creator.url && safe(S.creator.url)) { const c = el("div", "card feature"); const h = el("h3"); const a = el("a", "", S.creator.handle); a.href = S.creator.url; h.append(a); c.append(h, el("p", "", S.creator.desc)); $("creatorGrid").append(c); } else $("content").remove();
 
 // connect
 links.forEach(([k, v]) => { const a = el("a"); a.href = href(k, v); a.rel = "noopener"; a.append(el("b", "", LABELS[k]), el("small", "", k === "email" ? v : v.replace(/^https:\/\/(www\.)?/, ""))); $("connectGrid").append(a); });

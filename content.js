@@ -18,6 +18,7 @@ window.SITE = {
     medium: "https://medium.com/@talrejarahul51",
     leetcode: "https://leetcode.com/u/rt5420/",
     instagram: "https://www.instagram.com/rahultalreja01/",
+    archwithrahul: "https://www.instagram.com/archwithrahul/",
     facebook: "https://www.facebook.com/talrejar/",
     email: "jior3257@gmail.com"
   },
@@ -73,6 +74,11 @@ window.SITE = {
     { title: "Best Team Member", note: "Vivaconnect DLT" },
     { title: "BTS Hero", note: "Interproductec" }
   ],
+  creator: {
+    handle: "@archwithrahul",
+    url: "https://www.instagram.com/archwithrahul/",
+    desc: "My content-creation page on Instagram, where I share posts and videos."
+  },
   hobbies: [
     // { title: "Cricket", note: "Weekend matches." }
   ],
