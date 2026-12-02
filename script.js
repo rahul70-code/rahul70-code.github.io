@@ -1,0 +1,65 @@
+(() => {
+const S = window.SITE, $ = id => document.getElementById(id);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+const LABELS = { github:"GitHub", linkedin:"LinkedIn", x:"X", medium:"Medium", leetcode:"LeetCode", instagram:"Instagram", facebook:"Facebook", npm:"npm", email:"Email" };
+const href = (k, v) => k === "email" ? "mailto:" + v : v;
+const safe = u => /^(https:\/\/|mailto:)/.test(u);
+const links = Object.entries(S.links).filter(([k, v]) => v && safe(href(k, v)));
+
+$("name").textContent = S.name;
+$("loc").textContent = S.location ? "📍 " + S.location : "";
+$("foot").textContent = S.name; $("year").textContent = new Date().getFullYear();
+
+// hero links
+links.slice(0, 5).forEach(([k, v]) => { const a = el("a", "chip", LABELS[k]); a.href = href(k, v); a.rel = "noopener"; $("heroLinks").append(a); });
+
+// typed tagline
+const text = S.role + " · " + S.tagline, t = $("typed");
+if (matchMedia("(prefers-reduced-motion:reduce)").matches) t.textContent = text;
+else { let i = 0; (function tick(){ t.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 28); })(); }
+
+// about
+S.about.forEach(p => $("aboutBody").append(el("p", "", p)));
+S.skills.forEach(s => $("skills").append(el("span", "chip", s)));
+if (!S.about.length && !S.skills.length) $("about").remove();
+
+// projects
+S.projects.forEach(p => {
+  const c = el("div", "card" + (p.featured ? " feature" : ""));
+  const h = el("h3"); if (p.url) { const a = el("a", "", p.name); a.href = p.url; a.rel = "noopener"; h.append(a); } else h.textContent = p.name;
+  const tags = el("div", "chips"); p.tags.forEach(x => tags.append(el("span", "chip", x)));
+  c.append(h, el("p", "", p.desc), tags); $("projectGrid").append(c);
+});
+if (!S.projects.length) $("projects").remove();
+
+// work
+S.work.forEach(w => { const li = el("li"); li.append(el("b", "", w.role + " · " + w.org));
+  if (w.period) li.append(el("small", "", w.period)); if (w.note) li.append(el("p", "mute", w.note)); $("timeline").append(li); });
+if (!S.work.length) $("work").remove();
+
+// hobbies, lifestyle
+const fill = (arr, gridId, secId) => { arr.forEach(x => { const c = el("div", "card"); c.append(el("h3", "", x.title)); if (x.note) c.append(el("p", "", x.note)); $(gridId).append(c); }); if (!arr.length) $(secId).remove(); };
+fill(S.hobbies, "hobbyGrid", "hobbies"); fill(S.lifestyle, "lifeGrid", "lifestyle");
+
+// connect
+links.forEach(([k, v]) => { const a = el("a"); a.href = href(k, v); a.rel = "noopener"; a.append(el("b", "", LABELS[k]), el("small", "", k === "email" ? v : v.replace(/^https:\/\/(www\.)?/, ""))); $("connectGrid").append(a); });
+if (!links.length) $("connect").remove();
+
+// nav (after removals)
+document.querySelectorAll("main .sec").forEach(s => { const a = el("a", "", s.id); a.href = "#" + s.id; $("nav").append(a); });
+
+// live GitHub stats (public API; hidden on failure)
+fetch("https://api.github.com/users/" + S.handle).then(r => r.ok ? r.json() : Promise.reject()).then(u => {
+  [[u.public_repos, "public repos"], [u.followers, "followers"]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", n), el("span", "", l)); $("stats").append(d); });
+}).catch(() => {});
+
+// theme
+const root = document.documentElement, saved = localStorage.getItem("theme");
+if (saved) root.dataset.theme = saved;
+$("theme").onclick = () => { const n = (root.dataset.theme || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark")) === "dark" ? "light" : "dark"; root.dataset.theme = n; localStorage.setItem("theme", n); };
+
+// reveal on scroll
+document.querySelectorAll(".sec").forEach(s => s.classList.add("reveal"));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .08 });
+document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+})();
