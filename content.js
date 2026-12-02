@@ -17,7 +17,7 @@ window.SITE = {
     x: "https://x.com/jior3257",
     medium: "https://medium.com/@talrejarahul51",
     leetcode: "https://leetcode.com/u/rt5420/",
-    instagram: "",
+    instagram: "https://www.instagram.com/rahultalreja01/",
     facebook: "https://www.facebook.com/talrejar/",
     email: "rtalreja101@gmail.com"
   },
