@@ -13,7 +13,7 @@ $("foot").textContent = S.name; $("year").textContent = new Date().getFullYear()
 // copy email button, next to location
 const em = S.links.email, cb = $("copyEmail");
 if (em) {
-  cb.textContent = "✉ Copy email"; cb.hidden = false; cb.title = em;
+  cb.textContent = "✉ Copy email"; cb.hidden = false; cb.title = em; $("emailText").textContent = em; $("emailText").hidden = false;
   cb.onclick = async () => {
     try { await navigator.clipboard.writeText(em); }
     catch { const t = el("textarea"); t.value = em; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
