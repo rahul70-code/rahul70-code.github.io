@@ -38,8 +38,8 @@ S.work.forEach(w => { const li = el("li"); li.append(el("b", "", w.role + " · "
 if (!S.work.length) $("work").remove();
 
 // hobbies, lifestyle
-const fill = (arr, gridId, secId) => { arr.forEach(x => { const c = el("div", "card"); c.append(el("h3", "", x.title)); if (x.note) c.append(el("p", "", x.note)); $(gridId).append(c); }); if (!arr.length) $(secId).remove(); };
-fill(S.hobbies, "hobbyGrid", "hobbies"); fill(S.lifestyle, "lifeGrid", "lifestyle");
+const fill = (arr, gridId, secId) => { arr.forEach(x => { const c = el("div", "card"); const h = el("h3"); if (x.url && safe(x.url)) { const a = el("a", "", x.title); a.href = x.url; a.rel = "noopener"; h.append(a); } else h.textContent = x.title; c.append(h); if (x.note) c.append(el("p", "", x.note)); $(gridId).append(c); }); if (!arr.length) $(secId).remove(); };
+fill(S.writing, "writeGrid", "writing"); fill(S.recognition, "recGrid", "recognition"); fill(S.hobbies, "hobbyGrid", "hobbies"); fill(S.lifestyle, "lifeGrid", "lifestyle");
 
 // connect
 links.forEach(([k, v]) => { const a = el("a"); a.href = href(k, v); a.rel = "noopener"; a.append(el("b", "", LABELS[k]), el("small", "", k === "email" ? v : v.replace(/^https:\/\/(www\.)?/, ""))); $("connectGrid").append(a); });

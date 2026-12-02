@@ -3,32 +3,43 @@ window.SITE = {
   name: "Rahul Talreja",
   handle: "rahul70-code",
   role: "Technical lead",
-  tagline: "I build backend systems, developer tools and AI applications.",
-  location: "",            // e.g. "Bengaluru, India"
+  tagline: "I build enterprise backend systems, developer tools and AI applications.",
+  location: "Pune, Maharashtra, India",
   about: [
-    "Technical lead at Avaya. I work on backend systems and ship side projects in Rust, TypeScript and Python."
-    // Add more paragraphs about yourself here.
+    "6+ years building enterprise-scale distributed systems and AI-native tooling. I currently lead backend architecture and AI initiatives on Avaya's social media hub, a platform that connects Twitter/X, Facebook and Instagram to contact centers.",
+    "Outside work I build open-source AI and developer tools in Rust, TypeScript and Python, and write about what I learn."
   ],
   // Leave "" to hide. Use full URLs; for email use "you@example.com".
   links: {
     github: "https://github.com/rahul70-code",
     npm: "https://www.npmjs.com/package/db-unkernal",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/rahul-talreja-84097b167/",
     x: "",
-    medium: "",
-    leetcode: "",
+    medium: "https://medium.com/@talrejarahul51",
+    leetcode: "https://leetcode.com/u/rt5420/",
     instagram: "",
     facebook: "",
-    email: ""
+    email: "rtalreja101@gmail.com"
   },
   work: [
-    { role: "Technical Lead", org: "Avaya", period: "", note: "" }
-    // { role: "...", org: "...", period: "2021 – 2023", note: "What you did." }
+    { role: "Technical Lead", org: "Infinite Computer Solution (Avaya SMH)", period: "Jun 2025 – Present",
+      note: "Enterprise social media hub for contact centers. Shipped the XChat end-to-end-encrypted DM integration ahead of X's deadline. Built an AI log analyser (pip/npm) that compresses 50 MB logs to 5–10 KB for AI root-cause analysis, used as a JIRA plugin. Led Node.js 8→18 and Redis 4→LTS migrations on Docker Swarm/Kubernetes, and a Ruby 2.6→3.2 / Rails 5.2→6.1 upgrade with a 3x performance gain." },
+    { role: "SDE II", org: "Outsized.com", period: "Jan 2024 – Jun 2025",
+      note: "Talent marketplace for Fortune 500 clients. Event-driven onboarding on SQS, EventBridge and Lambda (+30% completion), matching API latency down 45%, Elasticsearch revamp (3x faster search), and an AI matching engine at 85% accuracy that lifted placements 40%." },
+    { role: "Senior Backend Engineer", org: "Interproductec", period: "May 2021 – Dec 2023",
+      note: "Domain-driven microservices that cut release cycles from weeks to days, an ML data-labelling tool (React + Node.js), and a real-time KPI pipeline handling 50K+ daily data points with Azure and Power BI." },
+    { role: "Full Stack Engineer", org: "Vivaconnect", period: "Jan 2020 – May 2021",
+      note: "Messaging platform handling 1 billion SMS a month at 99.95% delivery and 10K requests/sec peak, with circuit-breaker fault tolerance and DLT components for banking clients." },
+    { role: "Jr Backend Developer", org: "Orbo.ai", period: "Aug 2019 – Dec 2019",
+      note: "Backend for an AI image-enhancement product (up to 4K), plus API rate limiting and payment integration on the MEAN stack." }
   ],
   projects: [
     { name: "db-unkernal", url: "https://github.com/rahul70-code/db-unkernal", featured: true,
       desc: "Open-source database workbench in the browser. Rust drivers compiled to WebAssembly for PostgreSQL, MySQL, Redis, MongoDB, Cassandra and Qdrant, plus a small local bridge. Try: npx db-unkernal@latest",
       tags: ["Rust", "WebAssembly", "React", "npm"] },
+    { name: "Nirlopa Games", url: "https://nirlopagames.com",
+      desc: "Real-time multiplayer tournament platform with Socket.io matchmaking and Razorpay payments; 30% throughput improvement.",
+      tags: ["Node.js", "TypeScript", "Socket.io"] },
     { name: "DairyGPT", url: "https://github.com/rahul70-code/diarygpt",
       desc: "AI journal with voice, mood insights and memory across entries. Runs locally with Ollama by default; cloud providers are opt-in.",
       tags: ["JavaScript", "Ollama", "LLMs"] },
@@ -48,7 +59,17 @@ window.SITE = {
       desc: "Small evaluation script that grades RAG answers for faithfulness against a strict JSON schema.",
       tags: ["Python", "Evals"] }
   ],
-  skills: ["Rust", "TypeScript", "Python", "JavaScript", "WebAssembly", "AWS", "Node.js", "React", "LLM applications"],
+  skills: ["Node.js", "NestJS", "Ruby on Rails", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Docker", "Kubernetes", "RAG", "AWS Bedrock", "Ollama", "Rust", "TypeScript", "Python", "JavaScript", "WebAssembly", "AWS", "React", "LLM applications"],
+  writing: [
+    { title: "I built a private AI journal. Here's how it actually works", note: "Medium · May 2026", url: "https://medium.com/@talrejarahul51/i-built-a-private-ai-journal-heres-how-it-actually-works-c3dcdac0939f" },
+    { title: "Building a private RAG system: lessons from a local-first AI journal", note: "DEV · May 2026", url: "https://dev.to/rahul_talreja_946a8621542/building-a-private-rag-system-lessons-from-a-local-first-ai-journal-2dol" }
+  ],
+  recognition: [
+    { title: "AWS Solutions Architect", note: "Certification, Amazon Web Services" },
+    { title: "3M views on Quora", note: "" },
+    { title: "Best Team Member", note: "Vivaconnect DLT" },
+    { title: "BTS Hero", note: "Interproductec" }
+  ],
   hobbies: [
     // { title: "Cricket", note: "Weekend matches." }
   ],
