@@ -6,8 +6,10 @@ window.SITE = {
   tagline: "I build enterprise backend systems, developer tools and AI applications.",
   location: "Pune, Maharashtra, India",
   about: [
-    "6+ years building enterprise-scale distributed systems and AI-native tooling. I currently lead backend architecture and AI initiatives on Avaya's social media hub, a platform that connects Twitter/X, Facebook and Instagram to contact centers.",
-    "Outside work I build open-source AI and developer tools in Rust, TypeScript and Python, and write about what I learn."
+    "I'm a technical lead in Pune with 6+ years of building enterprise-scale distributed systems. Day to day I lead backend architecture and AI work on Avaya's social media hub, the platform that connects Twitter/X, Facebook and Instagram to contact centers.",
+    "Away from the day job, I explain system design, AWS and AI in plain language on Instagram (@archwithrahul), and write about what I build on Medium and DEV. My Quora answers have passed 3 million views.",
+    "My side projects lean towards privacy and running things on your own machine: DairyGPT is a journal whose AI runs locally, and db-unkernal lets you query databases from a browser tab.",
+    "When I'm not at a keyboard I'm playing badminton, travelling, or contributing to society."
   ],
   // Leave "" to hide. Use full URLs; for email use "you@example.com".
   links: {
