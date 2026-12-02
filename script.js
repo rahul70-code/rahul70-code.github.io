@@ -1,7 +1,7 @@
 (() => {
 const S = window.SITE, $ = id => document.getElementById(id);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
-const LABELS = { github:"GitHub", linkedin:"LinkedIn", x:"X", medium:"Medium", leetcode:"LeetCode", instagram:"Instagram", archwithrahul:"Instagram · Content", facebook:"Facebook", npm:"npm", email:"Email" };
+const LABELS = { github:"GitHub", linkedin:"LinkedIn", x:"X", medium:"Medium", quora:"Quora", leetcode:"LeetCode", instagram:"Instagram", archwithrahul:"Instagram · Content", facebook:"Facebook", npm:"npm", email:"Email" };
 const href = (k, v) => k === "email" ? "mailto:" + v : v;
 const safe = u => /^(https:\/\/|mailto:)/.test(u);
 const links = Object.entries(S.links).filter(([k, v]) => v && safe(href(k, v)));

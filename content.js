@@ -17,6 +17,7 @@ window.SITE = {
     npm: "https://www.npmjs.com/package/db-unkernal",
     linkedin: "https://www.linkedin.com/in/rahul-talreja-84097b167/",
     x: "https://x.com/jior3257",
+    quora: "https://www.quora.com/profile/Rahul-Talreja-13",
     medium: "https://medium.com/@talrejarahul51",
     leetcode: "https://leetcode.com/u/rt5420/",
     instagram: "https://www.instagram.com/rahultalreja01/",
@@ -72,7 +73,7 @@ window.SITE = {
   ],
   recognition: [
     { title: "AWS Solutions Architect", note: "Certification, Amazon Web Services" },
-    { title: "3M views on Quora", note: "" },
+    { title: "3M views on Quora", note: "", url: "https://www.quora.com/profile/Rahul-Talreja-13" },
     { title: "Best Team Member", note: "Vivaconnect DLT" },
     { title: "BTS Hero", note: "Interproductec" }
   ],
