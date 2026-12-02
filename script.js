@@ -42,7 +42,7 @@ const fill = (arr, gridId, secId) => { arr.forEach(x => { const c = el("div", "c
 fill(S.writing, "writeGrid", "writing"); fill(S.recognition, "recGrid", "recognition"); fill(S.hobbies, "hobbyGrid", "hobbies"); fill(S.lifestyle, "lifeGrid", "lifestyle");
 
 // content creator page
-if (S.creator && S.creator.url && safe(S.creator.url)) { const c = el("div", "card feature"); const h = el("h3"); const a = el("a", "", S.creator.handle); a.href = S.creator.url; h.append(a); c.append(h, el("p", "", S.creator.desc)); $("creatorGrid").append(c); } else $("content").remove();
+if (S.creator && S.creator.url && safe(S.creator.url)) { const c = el("div", "card feature"); const h = el("h3"); const a = el("a", "", S.creator.handle); a.href = S.creator.url; h.append(a); c.append(h); if (S.creator.title) { const t = el("div", "chips"); t.append(el("span", "chip", S.creator.title)); c.append(t); } c.append(el("p", "", S.creator.desc)); $("creatorGrid").append(c); } else $("content").remove();
 
 // connect
 links.forEach(([k, v]) => { const a = el("a"); a.href = href(k, v); a.rel = "noopener"; a.append(el("b", "", LABELS[k]), el("small", "", k === "email" ? v : v.replace(/^https:\/\/(www\.)?/, ""))); $("connectGrid").append(a); });

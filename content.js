@@ -77,7 +77,8 @@ window.SITE = {
   creator: {
     handle: "@archwithrahul",
     url: "https://www.instagram.com/archwithrahul/",
-    desc: "My content-creation page on Instagram, where I share posts and videos."
+    title: "Software Architect",
+    desc: "System design, AWS & AI, explained simply."
   },
   hobbies: [
     { title: "Badminton", note: "" },
