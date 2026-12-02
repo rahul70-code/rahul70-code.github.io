@@ -10,6 +10,18 @@ $("name").textContent = S.name;
 $("loc").textContent = S.location ? "📍 " + S.location : "";
 $("foot").textContent = S.name; $("year").textContent = new Date().getFullYear();
 
+// copy email button, next to location
+const em = S.links.email, cb = $("copyEmail");
+if (em) {
+  cb.textContent = "✉ Copy email"; cb.hidden = false; cb.title = em;
+  cb.onclick = async () => {
+    try { await navigator.clipboard.writeText(em); }
+    catch { const t = el("textarea"); t.value = em; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    cb.textContent = "✓ Copied"; cb.classList.add("done");
+    setTimeout(() => { cb.textContent = "✉ Copy email"; cb.classList.remove("done"); }, 1800);
+  };
+}
+
 // hero links
 links.slice(0, 8).forEach(([k, v]) => { const a = el("a", "chip", LABELS[k]); a.href = href(k, v); a.rel = "noopener"; $("heroLinks").append(a); });
 
