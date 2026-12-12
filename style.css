@@ -132,3 +132,31 @@ a.chip.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%
 @media (prefers-reduced-motion:reduce){.bg i,h1,.track,.timeline li::before,.panel,.slideprog.run,.think b,.caret{animation:none!important}
  .sec.reveal .card,.sec.reveal .timeline li{opacity:1;transform:none;transition:none}.timeline::before{transform:none;transition:none}.stage img{transition:opacity .2s}
  .marquee{mask-image:none;-webkit-mask-image:none}.track{flex-wrap:wrap;width:auto;padding:0 24px}.track .chip[aria-hidden]{display:none}}
+
+/* ---------- extra motion ---------- */
+.hero{position:relative}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000 60%,transparent);-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 65%)}
+#glow.on{opacity:1}
+.mag{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s,background .2s}
+.tilt{transition:transform .25s ease-out;will-change:transform}
+nav{position:relative}
+#navInd{position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--accent);border-radius:2px;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+nav a.active{color:var(--text)}
+.brand{display:inline-block;min-width:5.2ch}
+.sec h2{display:inline-block}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .sec h2{animation:h2in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes h2in{from{letter-spacing:.35em;opacity:0}to{letter-spacing:normal;opacity:1}}
+  .hero{animation:heroout linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  @keyframes heroout{to{opacity:.15;transform:translateY(-48px) scale(.97)}}
+  .bg i:nth-child(2){animation:drift 32s ease-in-out -8s infinite alternate,par linear both;animation-timeline:auto,scroll(root)}
+  .stat,.stats div{animation:none}
+  @keyframes par{to{translate:0 -22vh}}
+  .timeline li{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes slidein{from{translate:-18px 0;opacity:.2}}
+ }
+}
+@media (prefers-reduced-motion:reduce){#glow{display:none}.net{display:none}#navInd{transition:none}}
+@media (hover:none){#glow{display:none}}

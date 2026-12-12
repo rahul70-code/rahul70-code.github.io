@@ -171,6 +171,62 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 document.querySelectorAll(".card").forEach((c, i) => { c.style.setProperty("--i", i % 6);
   c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });
 
+
+// ---------- extra motion (skipped for reduced-motion; pointer effects only on hover devices) ----------
+const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+// text scramble on section headings and the brand
+const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
+const scramble = (node, dur = 650) => { if (REDUCED || node._sc) return; const fin = node.dataset.t || (node.dataset.t = node.textContent); node._sc = true; const t0 = performance.now();
+  (function f(t){ const k = Math.min(1, (t - t0) / dur); node.textContent = [...fin].map((c, i) => c === " " || i < fin.length * k ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join(""); if (k < 1) requestAnimationFrame(f); else { node.textContent = fin; node._sc = false; } })(t0); };
+document.querySelectorAll(".sec h2, .brand").forEach(n => { n.dataset.t = n.textContent; n.addEventListener("pointerenter", () => scramble(n, 500)); });
+const hio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { scramble(e.target.querySelector("h2")); hio.unobserve(e.target); } }), { threshold: .3 });
+document.querySelectorAll(".sec").forEach(x => hio.observe(x));
+
+// nav: sliding indicator that follows the section in view
+const navEl = $("nav"), ind = $("navInd"), navLinks = [...navEl.querySelectorAll("a")];
+const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.width = a.offsetWidth + "px"; ind.style.transform = "translateX(" + a.offsetLeft + "px)"; navLinks.forEach(x => x.classList.toggle("active", x === a)); };
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) moveInd(navLinks.find(a => a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main .sec").forEach(x => sio.observe(x));
+addEventListener("scroll", () => { if (scrollY < 200) moveInd(null); }, { passive: true });
+
+if (!REDUCED && FINE) {
+  // soft glow that trails the cursor
+  const g = $("glow"); let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy; g.classList.add("on");
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function loop(){ gx += (tx - gx) * .12; gy += (ty - gy) * .12; g.style.transform = "translate(" + (gx - 210) + "px," + (gy - 210) + "px)"; requestAnimationFrame(loop); })();
+
+  // magnetic chips, tabs and theme button
+  document.querySelectorAll("#heroLinks .chip, .tab, #theme, .connect a").forEach(m => { m.classList.add("mag");
+    m.addEventListener("pointermove", e => { const r = m.getBoundingClientRect(); m.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .25) + "px," + ((e.clientY - r.top - r.height / 2) * .35) + "px)"; });
+    m.addEventListener("pointerleave", () => { m.style.transform = ""; }); });
+
+  // 3D tilt on the demo frames
+  document.querySelectorAll(".frame, .mini").forEach(t => { t.classList.add("tilt");
+    t.addEventListener("pointermove", e => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = "perspective(900px) rotateY(" + (x * 5) + "deg) rotateX(" + (-y * 4) + "deg)"; });
+    t.addEventListener("pointerleave", () => { t.style.transform = ""; }); });
+}
+
+// hero: constellation canvas that reacts to the cursor
+if (!REDUCED) {
+  const hero = document.querySelector(".hero"), cv = el("canvas", "net"), cx = cv.getContext("2d"); hero.prepend(cv);
+  let W = 0, H = 0, pts = [], mouse = { x: -999, y: -999 }, run = false, col = "110,231,183";
+  const size = () => { const r = hero.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(Math.min(70, W * H / 14000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 })); };
+  const frame = () => { if (!run) return; cx.clearRect(0, 0, W, H);
+    for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, dd = dx * dx + dy * dy; if (dd < 14000) { p.x += dx * .012; p.y += dy * .012; } }
+    for (let i = 0; i < pts.length; i++) { const a = pts[i]; cx.fillStyle = "rgba(" + col + ",.55)"; cx.beginPath(); cx.arc(a.x, a.y, 1.6, 0, 6.3); cx.fill();
+      for (let j = i + 1; j < pts.length; j++) { const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 120) { cx.strokeStyle = "rgba(" + col + "," + (.22 * (1 - d / 120)) + ")"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+      const md = Math.hypot(a.x - mouse.x, a.y - mouse.y); if (md < 150) { cx.strokeStyle = "rgba(124,196,255," + (.4 * (1 - md / 150)) + ")"; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); } }
+    requestAnimationFrame(frame); };
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+  new ResizeObserver(size).observe(hero);
+  new IntersectionObserver(es => { run = es[0].isIntersecting; if (run) frame(); }).observe(hero);
+  new MutationObserver(() => { col = getComputedStyle(root).getPropertyValue("--accent").trim().startsWith("#047") ? "4,120,87" : "110,231,183"; }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
 // open every external link in a new tab
 document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
 })();
