@@ -136,8 +136,6 @@ a.chip.live{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%
 /* ---------- extra motion ---------- */
 .hero{position:relative}
 .net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000 60%,transparent);-webkit-mask-image:linear-gradient(#000 60%,transparent)}
-#glow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 65%)}
-#glow.on{opacity:1}
 .mag{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,color .2s,background .2s}
 .tilt{transition:transform .25s ease-out;will-change:transform}
 nav{position:relative}
@@ -158,8 +156,7 @@ nav a.active{color:var(--text)}
   @keyframes slidein{from{translate:-18px 0;opacity:.2}}
  }
 }
-@media (prefers-reduced-motion:reduce){#glow{display:none}.net{display:none}#navInd{transition:none}}
-@media (hover:none){#glow{display:none}}
+@media (prefers-reduced-motion:reduce){.net{display:none}#navInd{transition:none}}
 
 /* page loader: fixed 1s percentage intro */
 #loader{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s ease,visibility .45s}

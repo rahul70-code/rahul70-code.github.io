@@ -191,11 +191,6 @@ document.querySelectorAll("main .sec").forEach(x => sio.observe(x));
 addEventListener("scroll", () => { if (scrollY < 200) moveInd(null); }, { passive: true });
 
 if (!REDUCED && FINE) {
-  // soft glow that trails the cursor
-  const g = $("glow"); let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy; g.classList.add("on");
-  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function loop(){ gx += (tx - gx) * .12; gy += (ty - gy) * .12; g.style.transform = "translate(" + (gx - 210) + "px," + (gy - 210) + "px)"; requestAnimationFrame(loop); })();
-
   // magnetic chips, tabs and theme button
   document.querySelectorAll("#heroLinks .chip, .tab, #theme, .connect a").forEach(m => { m.classList.add("mag");
     m.addEventListener("pointermove", e => { const r = m.getBoundingClientRect(); m.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .25) + "px," + ((e.clientY - r.top - r.height / 2) * .35) + "px)"; });
