@@ -38,13 +38,13 @@ window.SITE = {
       note: "Backend for an AI image-enhancement product (up to 4K), plus API rate limiting and payment integration on the MEAN stack." }
   ],
   projects: [
-    { name: "db-unkernal", url: "https://github.com/rahul70-code/db-unkernal", featured: true,
+    { name: "db-unkernal", url: "https://github.com/rahul70-code/db-unkernal", featured: true, img: "assets/db-workbench.jpg",
       desc: "Open-source database workbench in the browser. Rust drivers compiled to WebAssembly for PostgreSQL, MySQL, Redis, MongoDB, Cassandra and Qdrant, plus a small local bridge. Try: npx db-unkernal@latest",
       tags: ["Rust", "WebAssembly", "React", "npm"] },
     { name: "Nirlopa Games", url: "https://nirlopagames.com",
       desc: "Real-time multiplayer tournament platform with Socket.io matchmaking and Razorpay payments; 30% throughput improvement.",
       tags: ["Node.js", "TypeScript", "Socket.io"] },
-    { name: "DairyGPT", url: "https://github.com/rahul70-code/diarygpt",
+    { name: "DairyGPT", url: "https://github.com/rahul70-code/diarygpt", live: "https://dairygpt.onrender.com", img: "assets/dairygpt-chat.jpg",
       desc: "AI journal with voice, mood insights and memory across entries. Runs locally with Ollama by default; cloud providers are opt-in.",
       tags: ["JavaScript", "Ollama", "LLMs"] },
     { name: "Order processing system", url: "https://github.com/rahul70-code/aws-order-processing-system",
@@ -62,6 +62,34 @@ window.SITE = {
     { name: "LLM-as-a-judge", url: "",
       desc: "Small evaluation script that grades RAG answers for faithfulness against a strict JSON schema.",
       tags: ["Python", "Evals"] }
+  ],
+  demos: [
+    { id: "dairygpt", name: "DairyGPT", tag: "AI journal · RAG · Gemini / Ollama",
+      blurb: "Write entries (or dictate them), ask questions across your whole diary, and let a short \"Me\" profile keep the chat grounded. These are real screenshots of the hosted demo with sample data.",
+      links: [{ label: "Live demo ↗", url: "https://dairygpt.onrender.com" }, { label: "Source", url: "https://github.com/rahul70-code/diarygpt" }],
+      note: "Free hosting: the first load after a quiet spell can take up to a minute to wake.",
+      shots: [
+        { src: "assets/dairygpt-journal.jpg", caption: "Journal library with sample entries" },
+        { src: "assets/dairygpt-chat.jpg", caption: "Ask the diary: answers drawn from your own entries" },
+        { src: "assets/dairygpt-insights.jpg", caption: "Mood patterns across entries" },
+        { src: "assets/dairygpt-me.jpg", caption: "\"Me\" profile the assistant keeps as memory" }
+      ],
+      anim: { type: "chat", q: "What patterns do you see in my mood this month?",
+        a: "Looking across your entries, I see a clear rhythm between heavy, high-tension stress and genuine moments of lightness.\n\n• Night vs daylight: anxiety spikes in the dark, like waking at 3 a.m. doing rent maths in your head.\n• Quick repair: when you snapped at Sam over the dishes, you stepped back, apologised and talked it through.\n• Unhurried joy: reading on the balcony, the data course news, the mountain trip." } },
+    { id: "db-unkernal", name: "db-unkernal", tag: "Rust · WebAssembly · React · npm",
+      blurb: "A database workbench that runs in a browser tab. The protocols and TLS are Rust compiled to WebAssembly; a tiny local bridge only forwards bytes. Screenshots use built-in demo data.",
+      links: [{ label: "npm", url: "https://www.npmjs.com/package/db-unkernal" }, { label: "Source", url: "https://github.com/rahul70-code/db-unkernal" }],
+      note: "Try it: npx db-unkernal@latest (Node 18+, macOS or Linux).",
+      shots: [
+        { src: "assets/db-workbench.jpg", caption: "SQL editor, table cards and results" },
+        { src: "assets/db-console.jpg", caption: "Console with \\d and history" },
+        { src: "assets/db-connect.jpg", caption: "Connect to PostgreSQL, MySQL, Redis, MongoDB, Cassandra, Qdrant" }
+      ],
+      anim: { type: "term", lines: [
+        { t: "$ npx db-unkernal@latest", cmd: true },
+        { t: "db-unkernal bridge on http://127.0.0.1:7432/#token=…" },
+        { t: "Keep this link private: it grants access to databases reachable from this machine." },
+        { t: "→ opens the workbench in your browser", dim: true } ] } }
   ],
   skills: ["Node.js", "NestJS", "Ruby on Rails", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Docker", "Kubernetes", "RAG", "AWS Bedrock", "Ollama", "Rust", "TypeScript", "Python", "JavaScript", "WebAssembly", "AWS", "React", "LLM applications"],
   writing: [

@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="progress"></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <a class="brand" href="#top">~/rahul</a>
   <nav id="nav"></nav>
@@ -26,7 +28,8 @@
     <div id="heroLinks" class="chips"></div>
     <div class="stats" id="stats"></div>
   </section>
-  <section id="about" class="sec"><h2>about</h2><div id="aboutBody"></div><div id="skills" class="chips"></div></section>
+  <section id="about" class="sec"><h2>about</h2><div id="aboutBody"></div><div id="skills" class="marquee" aria-label="Skills"></div></section>
+  <section id="demos" class="sec"><h2>demos</h2><div id="demoBox"></div></section>
   <section id="projects" class="sec"><h2>projects</h2><div id="projectGrid" class="grid"></div></section>
   <section id="work" class="sec"><h2>work</h2><ol id="timeline" class="timeline"></ol></section>
   <section id="writing" class="sec"><h2>writing</h2><div id="writeGrid" class="grid"></div></section>
@@ -44,6 +47,7 @@
   </section>
 </main>
 <footer>© <span id="year"></span> <span id="foot"></span></footer>
+<div id="lightbox" hidden><img alt=""><p></p></div>
 <script src="content.js"></script>
 <script src="script.js"></script>
 </body>

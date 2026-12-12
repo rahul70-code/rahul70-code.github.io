@@ -34,7 +34,11 @@ else { let i = 0; (function tick(){ t.textContent = text.slice(0, ++i); if (i < 
 
 // about
 S.about.forEach(p => $("aboutBody").append(el("p", "", p)));
-S.skills.forEach(s => $("skills").append(el("span", "chip", s)));
+(() => { const half = Math.ceil(S.skills.length / 2);
+  [S.skills.slice(0, half), S.skills.slice(half)].forEach((row, r) => { if (!row.length) return;
+    const lane = el("div", "lane" + (r ? " rev" : "")), track = el("div", "track");
+    for (let k = 0; k < 2; k++) row.forEach(x => { const c = el("span", "chip", x); if (k) c.setAttribute("aria-hidden", "true"); track.append(c); });
+    lane.append(track); $("skills").append(lane); }); })();
 if (!S.about.length && !S.skills.length) $("about").remove();
 
 // projects
@@ -42,9 +46,87 @@ S.projects.forEach(p => {
   const c = el("div", "card" + (p.featured ? " feature" : ""));
   const h = el("h3"); if (p.url) { const a = el("a", "", p.name); a.href = p.url; a.rel = "noopener"; h.append(a); } else h.textContent = p.name;
   const tags = el("div", "chips"); p.tags.forEach(x => tags.append(el("span", "chip", x)));
-  c.append(h, el("p", "", p.desc), tags); $("projectGrid").append(c);
+  if (p.img) { const f = el("div", "thumb"); const im = el("img"); im.src = p.img; im.alt = p.name + " screenshot"; im.loading = "lazy"; f.append(im); c.append(f); }
+  c.append(h, el("p", "", p.desc), tags);
+  if (p.live && safe(p.live)) { const a = el("a", "chip live", "Live demo ↗"); a.href = p.live; tags.append(a); }
+  $("projectGrid").append(c);
 });
 if (!S.projects.length) $("projects").remove();
+
+
+// demos: screenshot carousel + animated mini demo
+const REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+if (S.demos && S.demos.length) {
+  const box = $("demoBox"), tabs = el("div", "tabs", ""), panels = el("div", "panels");
+  tabs.setAttribute("role", "tablist");
+  const lb = $("lightbox"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
+  const closeLb = () => { lb.hidden = true; document.body.style.overflow = ""; };
+  lb.onclick = closeLb; addEventListener("keydown", e => e.key === "Escape" && closeLb());
+  const openLb = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.hidden = false; document.body.style.overflow = "hidden"; };
+  const runners = {};
+
+  S.demos.forEach((d, di) => {
+    const tab = el("button", "tab", d.name); tab.type = "button"; tab.setAttribute("role", "tab");
+    const panel = el("div", "panel"); panel.setAttribute("role", "tabpanel");
+    const head = el("div", "panel-head"); head.append(el("p", "", d.blurb));
+    const act = el("div", "chips"); (d.links || []).filter(l => safe(l.url)).forEach(l => { const a = el("a", "chip", l.label); a.href = l.url; act.append(a); }); head.append(act);
+    if (d.note) head.append(el("small", "mute", d.note));
+
+    // browser-style frame with crossfading slides
+    const frame = el("div", "frame"), bar = el("div", "frame-bar");
+    bar.append(el("i"), el("i"), el("i"), el("span", "", d.tag));
+    const stage = el("div", "stage"); const prog = el("div", "slideprog"); const cap = el("div", "slidecap");
+    const dots = el("div", "dots");
+    d.shots.forEach((sh, i) => { const im = el("img"); im.src = sh.src; im.alt = sh.caption; im.loading = i ? "lazy" : "eager"; im.onclick = () => openLb(sh.src, sh.caption); stage.append(im);
+      const b = el("button", "dot"); b.type = "button"; b.setAttribute("aria-label", "Show " + sh.caption); b.onclick = () => { go(i); restart(); }; dots.append(b); });
+    frame.append(bar, stage, prog); const foot = el("div", "frame-foot"); foot.append(cap, dots);
+    let cur = 0, timer = null, paused = false, visible = false;
+    const imgs = [...stage.children], dotEls = [...dots.children];
+    const go = i => { cur = (i + imgs.length) % imgs.length; imgs.forEach((m, k) => m.classList.toggle("on", k === cur)); dotEls.forEach((m, k) => m.classList.toggle("on", k === cur)); cap.textContent = d.shots[cur].caption;
+      prog.classList.remove("run"); void prog.offsetWidth; if (!REDUCED) prog.classList.add("run"); };
+    const restart = () => { clearTimeout(timer); if (REDUCED || paused || !visible) return; timer = setTimeout(() => { go(cur + 1); restart(); }, 4200); };
+    frame.onmouseenter = () => { paused = true; clearTimeout(timer); prog.classList.add("hold"); };
+    frame.onmouseleave = () => { paused = false; prog.classList.remove("hold"); go(cur); restart(); };
+    go(0);
+
+    // animated mini demo
+    const mini = el("div", "mini"); const out = el("div", "mini-body"); const mbar = el("div", "frame-bar");
+    mbar.append(el("i"), el("i"), el("i"), el("span", "", d.anim.type === "chat" ? "ask the diary" : "terminal")); mini.append(mbar, out);
+    const play = async (token) => {
+      const alive = () => runners[d.id] === token && visible;
+      out.textContent = "";
+      if (d.anim.type === "chat") {
+        const q = el("div", "bubble q"), a = el("div", "bubble a"); out.append(q, a);
+        if (REDUCED) { q.textContent = d.anim.q; a.textContent = d.anim.a; return; }
+        for (const ch of d.anim.q) { if (!alive()) return; q.textContent += ch; await sleep(34); }
+        a.innerHTML = '<span class="think"><b></b><b></b><b></b></span>'; await sleep(1300); a.textContent = "";
+        const words = d.anim.a.split(/(\s+)/);
+        for (const w of words) { if (!alive()) return; a.textContent += w; await sleep(/\n/.test(w) ? 220 : 38); }
+      } else {
+        if (REDUCED) { d.anim.lines.forEach(l => out.append(el("div", "ln" + (l.dim ? " dim" : ""), l.t))); return; }
+        for (const l of d.anim.lines) { const row = el("div", "ln" + (l.dim ? " dim" : "")); out.append(row);
+          if (l.cmd) { for (const ch of l.t) { if (!alive()) return; row.textContent += ch; await sleep(55); } await sleep(500); }
+          else { row.textContent = l.t; await sleep(700); } }
+        const cur2 = el("span", "caret"); out.lastChild.append(cur2);
+      }
+      await sleep(5000); if (alive()) play(token);
+    };
+
+    const side = el("div", "side"); side.append(mini);
+    const main = el("div", "main"); main.append(frame, foot);
+    panel.append(head, el("div", "split", ""));
+    panel.lastChild.append(main, side);
+    tab.onclick = () => select(di);
+    tabs.append(tab); panels.append(panel);
+    d._ = { tab, panel, setVisible(v) { visible = v; if (v) { go(cur); restart(); const t = {}; runners[d.id] = t; play(t); } else { clearTimeout(timer); runners[d.id] = null; } } };
+  });
+  let active = 0, inView = false;
+  const select = i => { active = i; S.demos.forEach((d, k) => { d._.tab.classList.toggle("on", k === i); d._.tab.setAttribute("aria-selected", k === i); d._.panel.hidden = k !== i; d._.setVisible(k === i && inView); }); };
+  box.append(tabs, panels); select(0);
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; S.demos[active]._.setVisible(inView); }), { threshold: .25 }).observe(box);
+} else $("demos").remove();
+
 
 // work
 S.work.forEach(w => { const li = el("li"); const b = el("b", "", w.role + " · "); if (w.orgUrl && safe(w.orgUrl)) { const a = el("a", "", w.org); a.href = w.orgUrl; a.rel = "noopener"; b.append(a); } else b.append(w.org); li.append(b);
@@ -67,7 +149,8 @@ document.querySelectorAll("main .sec").forEach(s => { const a = el("a", "", s.id
 
 // live GitHub stats (public API; hidden on failure)
 fetch("https://api.github.com/users/" + S.handle).then(r => r.ok ? r.json() : Promise.reject()).then(u => {
-  [[u.public_repos, "public repos"], [u.followers, "followers"]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", n), el("span", "", l)); $("stats").append(d); });
+  [[u.public_repos, "public repos"], [u.followers, "followers"]].forEach(([n, l]) => { const d = el("div"), b = el("b", "", REDUCED ? n : 0); d.append(b, el("span", "", l)); $("stats").append(d);
+    if (!REDUCED) { const t0 = performance.now(); (function up(t){ const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up); })(t0); } });
 }).catch(() => {});
 
 // theme
@@ -79,6 +162,14 @@ $("theme").onclick = () => { const n = (root.dataset.theme || (matchMedia("(pref
 document.querySelectorAll(".sec").forEach(s => s.classList.add("reveal"));
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: .08 });
 document.querySelectorAll(".reveal").forEach(s => io.observe(s));
+
+// scroll progress bar
+const bar = $("progress"); const onScroll = () => { const h = document.documentElement; bar.style.transform = "scaleX(" + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ")"; };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// card spotlight that follows the cursor, and staggered reveal
+document.querySelectorAll(".card").forEach((c, i) => { c.style.setProperty("--i", i % 6);
+  c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });
 
 // open every external link in a new tab
 document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
