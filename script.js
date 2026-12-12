@@ -30,7 +30,7 @@ links.slice(0, 8).forEach(([k, v]) => { const a = el("a", "chip", LABELS[k]); a.
 // typed tagline
 const text = S.role + " · " + S.tagline, t = $("typed");
 if (matchMedia("(prefers-reduced-motion:reduce)").matches) t.textContent = text;
-else { let i = 0; (function tick(){ t.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 28); })(); }
+else { let i = 0; setTimeout(function tick(){ t.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 28); }, $("loader") ? 1050 : 0); }
 
 // about
 S.about.forEach(p => $("aboutBody").append(el("p", "", p)));

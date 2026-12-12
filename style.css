@@ -160,3 +160,13 @@ nav a.active{color:var(--text)}
 }
 @media (prefers-reduced-motion:reduce){#glow{display:none}.net{display:none}#navInd{transition:none}}
 @media (hover:none){#glow{display:none}}
+
+/* page loader: fixed 1s percentage intro */
+#loader{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .45s ease,visibility .45s}
+#loader.done{opacity:0;visibility:hidden}
+html.loading{overflow:hidden}
+.ld-box{width:min(320px,70vw);font-family:var(--mono);display:flex;flex-direction:column;gap:14px}
+.ld-name{color:var(--accent);font-weight:600;letter-spacing:.04em}
+.ld-pct{font-size:clamp(3rem,12vw,5rem);line-height:1;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.ld-bar{display:block;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.ld-bar u{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:0 50%}

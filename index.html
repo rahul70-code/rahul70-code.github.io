@@ -12,6 +12,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="ld-box"><span class="ld-name">~/rahul</span><b class="ld-pct">0%</b><i class="ld-bar"><u></u></i></div></div>
+<noscript><style>#loader{display:none}</style></noscript>
+<script>
+(function(){var L=document.getElementById("loader");if(!L)return;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){L.remove();return}
+var p=L.querySelector(".ld-pct"),u=L.querySelector("u"),t0=performance.now(),D=1000;
+document.documentElement.classList.add("loading");
+(function f(t){var k=Math.min(1,(t-t0)/D),e=k*k*(3-2*k),n=Math.round(e*100);p.textContent=n+"%";u.style.transform="scaleX("+e+")";
+if(k<1)requestAnimationFrame(f);else{L.classList.add("done");document.documentElement.classList.remove("loading");setTimeout(function(){L.remove()},500)}})(t0);
+})();
+</script>
 <div id="progress"></div>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="glow" aria-hidden="true"></div>
